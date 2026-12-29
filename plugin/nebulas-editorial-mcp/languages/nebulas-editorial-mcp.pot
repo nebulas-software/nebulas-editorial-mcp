@@ -1,0 +1,78 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Nebulas Editorial MCP 0.4.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Allow authors to enable the review and status API in their profiles."
+msgstr ""
+
+msgid "Disabling access preserves existing author preferences."
+msgstr ""
+
+msgid ""
+"Enable my review tools, post status API and optional MCP token on this site."
+msgstr ""
+
+msgid "Copy this private token now. It expires in 30 days."
+msgstr ""
+
+msgid "Create or replace MCP token"
+msgstr ""
+
+msgid "Revoke MCP token"
+msgstr ""
+
+msgid "Action refused. Check permissions, date and current state."
+msgstr ""
+
+msgid "Source changed. Request a fresh proposal."
+msgstr ""
+
+msgid "Current content"
+msgstr ""
+
+msgid "Proposal"
+msgstr ""
+
+msgid "Replace live content now"
+msgstr ""
+
+msgid "Replace draft content"
+msgstr ""
+
+msgid "Approve and schedule publication"
+msgstr ""
+
+msgid "Approve as draft"
+msgstr ""
+
+msgid "Discard preview"
+msgstr ""
+
+msgid "Edit post and view revisions"
+msgstr ""
+
+msgid "Cancel schedule and return to draft"
+msgstr ""
+
+msgid "Unknown or expired preview."
+msgstr ""
+
+msgid "Recent proposals"
+msgstr ""
+
+msgid "Add media"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Created"
+msgstr ""
+
+msgid "Connect an assistant"
+msgstr ""
