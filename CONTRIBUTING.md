@@ -17,8 +17,8 @@ The first command produces the installable ZIP in dist. The test runner
 downloads the pinned Playground CLI and a disposable WordPress site. It
 installs the ZIP, dispatches requests through WordPress, checks the review
 forms and verifies author isolation, taxonomy and image permissions, SEO
-fields, conflict handling and OAuth rejection cases. The introspection
-provider is simulated. A real HTTPS client and proxy require staging.
+fields, conflict handling and OAuth rejection cases. Local OAuth tests exercise registration, consent data, code exchange,
+refresh rotation, scope checks and revocation. External introspection is simulated. A real HTTPS client and proxy require staging.
 
 The delivery test waits over five minutes. Two articles share a deadline.
 A separate invocation of wp-cron.php must publish the approved article

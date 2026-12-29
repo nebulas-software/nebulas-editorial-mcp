@@ -4,16 +4,26 @@
 
 Ask an assistant for a draft. Review the exact text, featured image, terms and search metadata in WordPress. Decide whether to save it, schedule it or discard it. No external publishing service or Python runtime is required on the site.
 
-Version 0.4.0 · Beta · GPL-2.0-or-later · English and Italian admin interface
+Version 0.5.0 · Beta · GPL-2.0-or-later · English and Italian admin interface
 
-[Download the WordPress plugin ZIP](https://github.com/nebulas-software/nebulas-editorial-mcp/releases/download/v0.4.0-beta/nebulas-editorial-mcp-0.4.0.zip) · [Release notes](https://github.com/nebulas-software/nebulas-editorial-mcp/releases/tag/v0.4.0-beta) · [Build and test](CONTRIBUTING.md)
+[Download the WordPress plugin ZIP](https://github.com/nebulas-software/nebulas-editorial-mcp/releases/download/v0.5.0-beta/nebulas-editorial-mcp-0.5.0.zip) · [Release notes](https://github.com/nebulas-software/nebulas-editorial-mcp/releases/tag/v0.5.0-beta) · [Build and test](CONTRIBUTING.md)
 
 ## Install on a test site
 
-1. Upload the installable ZIP under **Plugins → Add Plugin**, then activate it. Use HTTPS with the Authorization header forwarded to WordPress.
-2. Under **Settings → Nebulas Editorial MCP**, enable reviews and allow the public custom post types your team needs. Posts and pages are built in. Authors must have the corresponding WordPress capabilities.
-3. Each author opts in under **Users → Profile**. Open **Posts → Nebulas Editorial MCP** for the last 50 proposals and a private, 30-day token. Store it in the client's secure credentials field. Replacing it, revoking it or opting out invalidates the token. Site-wide pause preserves preferences.
-4. Use the displayed MCP endpoint with a client supporting stateless Streamable HTTP, JSON responses and bearer tokens. Never give the model the token. No assistant is connected automatically.
+1. Upload the installable ZIP to WordPress over HTTPS. Activate it and open **Posts → Nebulas Editorial MCP**. You can also use **Set up access** in the Plugins list.
+2. On this single screen an administrator enables the site and WordPress sign-in. Check **Enable my account**, choose permissions and **Save and continue**. Each author controls their own account. Drafts and scheduling are selected for new accounts. Replacement of existing content is off by default for new accounts.
+3. Copy the **server address** into a custom connector in ChatGPT or Claude. Choose OAuth with automatic client registration (DCR). Follow the prompt to sign into WordPress, verify the site and callback displayed and authorize. No manual token is needed in this mode. The buttons open the provider's settings. They do not create the connector automatically.
+4. Return here for the connection status, last activity and disconnect controls. Ask for a private test proposal. To add custom content types use the advanced site settings.
+
+### How local connections work
+
+The built-in OAuth service requires HTTPS, pretty permalinks, forwarded Authorization headers and a reachable WordPress login for the author. The discovery check makes a short HTTPS request to the site's own metadata. A blocked loopback can cause an inconclusive result. Do not enable native discovery if another service owns the same OAuth discovery path.
+
+Only public clients with the exact ChatGPT stable callback or Claude web callback are accepted. Use automatic registration with token endpoint authentication method none. No arbitrary redirect URLs or remote client metadata are fetched. Code exchange requires S256 PKCE, a state value and the exact MCP resource. The code expires after two minutes. Access lasts up to an hour and rotating refresh credentials expire after 30 days. One current connection per author, site and assistant is stored as digests. Reauthorizing replaces it. Disconnecting invalidates that connection and pending codes. Pausing site access does not erase author preferences.
+
+Grok and other clients with custom bearer headers can use **Advanced token settings**. Save the private token directly in your client. Never paste it into chat. Legacy tokens remain valid until expiry or revocation and obey the author's permission settings. The optional external OAuth provider below takes precedence over local OAuth. Disable external grants with that provider.
+
+This beta tests provider requests with simulated clients. Test a real account and your reverse proxy in staging. Provider plans, client registration modes and administrator policy can affect availability.
 
 ## Try a private proposal
 
@@ -75,7 +85,7 @@ add_filter( 'nem_oauth_user_id', static function ( $id, $issuer, $subject, $site
 }, 10, 4 );
 ```
 
-OAuth sends opaque tokens to that provider only when configured. Disable access at the provider or by opting out. Test real clients and the proxy before deployment. This beta has no built-in authorization server.
+OAuth sends opaque tokens to that provider only when configured. Disable access at the provider or by opting out. Test real clients and the proxy before deployment. The external provider replaces local discovery and token issuance while configured.
 
 ## License
 

@@ -5,10 +5,10 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 def build():
     root = Path(__file__).parent
-    target = root / "dist/nebulas-editorial-mcp-0.4.0.zip"
+    target = root / "dist/nebulas-editorial-mcp-0.5.0.zip"
     target.parent.mkdir(exist_ok=True)
     with ZipFile(target, "w") as archive:
-        for name in ("nebulas-editorial-mcp.php", "workflow.php", "editorial.php", "oauth.php", "review.php", "mcp.php", "README.md", "LICENSE", "readme.txt",
+        for name in ("nebulas-editorial-mcp.php", "workflow.php", "editorial.php", "oauth.php", "connect.php", "setup.php", "review.php", "mcp.php", "README.md", "LICENSE", "readme.txt",
                      "languages/nebulas-editorial-mcp-it_IT.po", "languages/nebulas-editorial-mcp-it_IT.mo",
                      "languages/nebulas-editorial-mcp.pot"):
             path = root / "plugin/nebulas-editorial-mcp" / name

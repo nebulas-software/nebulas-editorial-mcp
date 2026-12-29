@@ -120,7 +120,7 @@ function decide( $id, $op, $nonce ) {
     $when = $p['when'];
     $plan = editorial_plan( $uid, $p['input'] );
     $type = $plan ? get_post_type_object( $plan['type'] ) : null;
-    if ( ! $plan || $plan !== $p['plan']
+    if ( ! permits( $uid, $p['input'] ) || ! $plan || $plan !== $p['plan']
         || ( $plan['target'] ? 'update' : ( $when ? 'schedule' : 'draft' ) ) !== $op
         || ( $when && ( ! current_user_can( $type->cap->publish_posts ) || ! safe_time( $when ) ) )
         || ! delete_option( $key ) ) {

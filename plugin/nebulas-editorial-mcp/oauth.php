@@ -62,17 +62,16 @@ add_action( 'rest_api_init', static function () {
     register_rest_route( 'nebulas-editorial-mcp/v1', '/resource', array(
         'methods' => 'GET',
         'permission_callback' => static function () {
-            return is_ssl() && (bool) oauth_config();
+            return is_ssl() && ( native_enabled() || oauth_config() );
         },
         'callback' => static function () {
-            return array( 'resource' => resource_url(), 'authorization_servers' => array( oauth_config()['issuer'] ),
-                'scopes_supported' => array( 'editorial.review' ), 'bearer_methods_supported' => array( 'header' ) );
+            return resource_info();
         },
     ) );
 } );
 
 add_filter( 'rest_post_dispatch', static function ( $response, $server, $request ) {
-    if ( '/nebulas-editorial-mcp/v1/mcp' === $request->get_route() && 401 === $response->get_status() && is_ssl() && oauth_config() ) {
+    if ( '/nebulas-editorial-mcp/v1/mcp' === $request->get_route() && 401 === $response->get_status() && is_ssl() && ( native_enabled() || oauth_config() ) ) {
         $response->header( 'WWW-Authenticate', 'Bearer resource_metadata="' . set_url_scheme( rest_url( 'nebulas-editorial-mcp/v1/resource' ), 'https' ) . '", scope="editorial.review"' );
     }
     return $response;

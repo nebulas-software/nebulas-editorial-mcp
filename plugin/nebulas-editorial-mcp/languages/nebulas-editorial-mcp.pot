@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Nebulas Editorial MCP 0.4.0\n"
+"Project-Id-Version: Nebulas Editorial MCP 0.5.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
 msgid "Allow authors to enable the review and status API in their profiles."
@@ -75,4 +75,103 @@ msgid "Created"
 msgstr ""
 
 msgid "Connect an assistant"
+msgstr ""
+
+msgid "Propose drafts"
+msgstr ""
+
+msgid "Propose schedules"
+msgstr ""
+
+msgid "Propose replacements for existing content"
+msgstr ""
+
+msgid "Set up access"
+msgstr ""
+
+msgid "Enable reviews on this site"
+msgstr ""
+
+msgid "Use WordPress sign-in for compatible assistants"
+msgstr ""
+
+msgid "Ask an administrator to enable reviews first."
+msgstr ""
+
+msgid "Enable my account"
+msgstr ""
+
+msgid "Permissions for my assistants"
+msgstr ""
+
+msgid ""
+"All changes require your approval. Disabling your account revokes local "
+"connections."
+msgstr ""
+
+msgid "Save and continue"
+msgstr ""
+
+msgid "Check HTTPS and enable pretty permalinks for OAuth discovery."
+msgstr ""
+
+msgid "MCP server address"
+msgstr ""
+
+msgid "Copy address"
+msgstr ""
+
+msgid "OAuth discovery verified."
+msgstr ""
+
+msgid ""
+"Discovery not verified. Check server loopback, permalinks and firewall."
+msgstr ""
+
+msgid ""
+"Add the address in your assistant. Choose OAuth with automatic registration,"
+" then authorize in WordPress."
+msgstr ""
+
+msgid "Authorized"
+msgstr ""
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Last activity"
+msgstr ""
+
+msgid "Open connections"
+msgstr ""
+
+msgid ""
+"Grok and other clients can use the advanced token option if they support "
+"bearer authentication."
+msgstr ""
+
+msgid "Save site and account access to see connection options."
+msgstr ""
+
+msgid "Enable your account in Nebulas Editorial MCP first."
+msgstr ""
+
+msgid ""
+"Allow this assistant to read editorial options, submit proposals and check "
+"status for 30 days? Publication still requires your approval."
+msgstr ""
+
+msgid "Deny"
+msgstr ""
+
+msgid "Authorize"
+msgstr ""
+
+msgid "Preferences saved."
+msgstr ""
+
+msgid "Unable to save."
+msgstr ""
+
+msgid "Advanced token settings"
 msgstr ""
