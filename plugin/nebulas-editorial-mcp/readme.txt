@@ -1,4 +1,5 @@
 === Nebulas Editorial MCP ===
+Contributors: jackarru
 Tags: mcp, editorial workflow, ai assistant, post scheduling, seo
 Requires at least: 6.5
 Tested up to: 7.2
