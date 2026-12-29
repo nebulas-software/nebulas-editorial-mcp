@@ -5,6 +5,7 @@ defined( 'ABSPATH' ) || exit;
 function clients() {
     return array(
         'chatgpt' => 'https://chatgpt.com/connector_platform_oauth_redirect',
+        'grok'   => 'https://grok.com/connectors-oauth-exchange-code/',
         'claude'  => 'https://claude.ai/api/mcp/auth_callback',
     );
 }
@@ -222,7 +223,10 @@ function exchange( $body ) {
 }
 
 function native_user( $header ) {
-    if ( ! native_enabled() || ! preg_match( '/^Bearer na\.([1-9][0-9]*)\.(chatgpt|claude)\.[a-f0-9]{64}$/D', $header, $m ) ) {
+    if ( ! native_enabled() || ! preg_match( '/^Bearer na\.([1-9][0-9]*)\.([a-z]+)\.[a-f0-9]{64}$/D', $header, $m ) ) {
+        return 0;
+    }
+    if ( ! isset( clients()[ $m[2] ] ) ) {
         return 0;
     }
     $uid = (int) $m[1];

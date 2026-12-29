@@ -2,7 +2,7 @@
 Tags: mcp, editorial workflow, ai assistant, post scheduling, seo
 Requires at least: 6.5
 Requires PHP: 7.4
-Stable tag: 0.5.0
+Stable tag: 0.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ Connect an MCP assistant to WordPress. Authors can review a private proposal, se
 
 1. Upload the plugin ZIP to an isolated WordPress site and activate it.
 2. Under Posts > Nebulas Editorial MCP, enable site access and your account, choose permissions and save.
-3. Copy the HTTPS address into ChatGPT or Claude, choose OAuth automatic registration and authorize in WordPress. Manual tokens are available under advanced settings.
+3. Copy the HTTPS address into ChatGPT, Claude or Grok, choose OAuth automatic registration and authorize in WordPress. Manual tokens are available under advanced settings.
 4. Request a private draft and follow the review link.
 
 == Frequently Asked Questions ==
@@ -31,6 +31,9 @@ No. Your chosen client receives the tool results you request. Optional OAuth sen
 Configure a monitored system scheduler for WordPress cron. Page-triggered cron alone can run late.
 
 == Changelog ==
+
+= 0.5.1 =
+* Grok web connector with a dedicated OAuth callback, consent and revocation.
 
 = 0.5.0 =
 * One-screen setup, local OAuth with PKCE, per-author permissions, discovery check and connection management.

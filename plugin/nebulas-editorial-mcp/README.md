@@ -4,20 +4,30 @@
 
 Ask an assistant for a draft. Review the exact text, featured image, terms and search metadata in WordPress. Decide whether to save it, schedule it or discard it. No external publishing service or Python runtime is required on the site.
 
-Version 0.5.0 · Beta · GPL-2.0-or-later · English and Italian admin interface
+Version 0.5.1 · Beta · GPL-2.0-or-later · English and Italian admin interface
 
 ## Install on a test site
 
 1. Upload the installable ZIP to WordPress over HTTPS. Activate it and open **Posts → Nebulas Editorial MCP**. You can also use **Set up access** in the Plugins list.
 2. On this single screen an administrator enables the site and WordPress sign-in. Check **Enable my account**, choose permissions and **Save and continue**. Each author controls their own account. Drafts and scheduling are selected for new accounts. Replacement of existing content is off by default for new accounts.
-3. Copy the **server address** into a custom connector in ChatGPT or Claude. Choose OAuth with automatic client registration (DCR). Follow the prompt to sign into WordPress, verify the site and callback displayed and authorize. No manual token is needed in this mode. The buttons open the provider's settings. They do not create the connector automatically.
+3. Copy the **server address** into a custom connector in ChatGPT, Claude or Grok. Choose OAuth with automatic client registration (DCR). Follow the prompt to sign into WordPress, verify the site and callback displayed and authorize. No manual token is needed in this mode. The buttons open the provider's settings. They do not create the connector automatically.
 4. Return here for the connection status, last activity and disconnect controls. Ask for a private test proposal. To add custom content types use the advanced site settings.
+
+### Connect ChatGPT
+
+[Open ChatGPT settings](https://chatgpt.com/settings/plugins-settings). Under Plugins choose **+ - Add custom MCP server**. Name it Nebulas Editorial MCP, enter the HTTPS address shown above the buttons in WordPress and choose OAuth with automatic registration (DCR). Review the requested access and choose Create as a plugin. Your workspace must allow custom MCP servers. The button opens settings and does not install a connector automatically.
+
+### Connect Grok
+
+Open [Grok Connectors](https://grok.com/connectors), choose **New Connector - Custom** and paste the server address from WordPress. Select OAuth with automatic registration. If Grok asks for a public client ID, use **grok** with PKCE (none), no client secret and the discovered endpoints. Leave scopes empty or use editorial.review. WordPress accepts the exact redirect https://grok.com/connectors-oauth-exchange-code/ including the final slash. Review the WordPress consent prompt, then enable the desired tools in Grok. Try listing categories first.
+
+Grok has its own connection and revocation control. If a client version cannot send S256 PKCE and the MCP resource identifier, use the advanced bearer option where available. Provider requests are simulated in the test suite. Live Grok account verification is pending.
 
 ### How local connections work
 
 The built-in OAuth service requires HTTPS, pretty permalinks, forwarded Authorization headers and a reachable WordPress login for the author. The discovery check makes a short HTTPS request to the site's own metadata. A blocked loopback can cause an inconclusive result. Do not enable native discovery if another service owns the same OAuth discovery path.
 
-Only public clients with the exact ChatGPT stable callback or Claude web callback are accepted. Use automatic registration with token endpoint authentication method none. No arbitrary redirect URLs or remote client metadata are fetched. Code exchange requires S256 PKCE, a state value and the exact MCP resource. The code expires after two minutes. Access lasts up to an hour and rotating refresh credentials expire after 30 days. One current connection per author, site and assistant is stored as digests. Reauthorizing replaces it. Disconnecting invalidates that connection and pending codes. Pausing site access does not erase author preferences.
+Only public clients with the exact ChatGPT stable callback, Claude web callback or Grok web callback are accepted. Use automatic registration with token endpoint authentication method none. No arbitrary redirect URLs or remote client metadata are fetched. Code exchange requires S256 PKCE, a state value and the exact MCP resource. The code expires after two minutes. Access lasts up to an hour and rotating refresh credentials expire after 30 days. One current connection per author, site and assistant is stored as digests. Reauthorizing replaces it. Disconnecting invalidates that connection and pending codes. Pausing site access does not erase author preferences.
 
 Grok and other clients with custom bearer headers can use **Advanced token settings**. Save the private token directly in your client. Never paste it into chat. Legacy tokens remain valid until expiry or revocation and obey the author's permission settings. The optional external OAuth provider below takes precedence over local OAuth. Disable external grants with that provider.
 

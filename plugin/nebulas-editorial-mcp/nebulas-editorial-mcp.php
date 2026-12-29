@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Nebulas Editorial MCP
  * Description: Review private MCP proposals and approve drafts or scheduled posts.
- * Version: 0.5.0
+ * Version: 0.5.1
  * Author: Nebulas Software
  * Author URI: https://nebulas-software.com/
  * License: GPL-2.0-or-later

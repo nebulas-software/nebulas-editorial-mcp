@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Nebulas Editorial MCP 0.5.0\n"
+"Project-Id-Version: Nebulas Editorial MCP 0.5.1\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
 msgid "Allow authors to enable the review and status API in their profiles."
@@ -174,4 +174,15 @@ msgid "Unable to save."
 msgstr ""
 
 msgid "Advanced token settings"
+msgstr ""
+
+msgid ""
+"This opens ChatGPT settings. Select Plugins, +, Add custom MCP server. Name "
+"it Nebulas Editorial MCP, paste the address above and choose OAuth with "
+"automatic registration (DCR)."
+msgstr ""
+
+msgid ""
+"Choose New Connector, Custom, then OAuth. If prompted, use client ID grok, "
+"PKCE only (none), and leave the client secret empty."
 msgstr ""

@@ -84,6 +84,11 @@ function setup_panel() {
     $active = available( $uid );
     $rights = opted_in() ? permissions_for( $uid ) : array( 'draft', 'schedule' );
     $native = native_enabled();
+    $connections = array(
+        'chatgpt' => 'https://chatgpt.com/settings/plugins-settings',
+        'claude' => 'https://claude.ai/settings/connectors',
+        'grok' => 'https://grok.com/connectors',
+    );
     $labels = array(
         'draft' => __( 'Propose drafts', 'nebulas-editorial-mcp' ),
         'schedule' => __( 'Propose schedules', 'nebulas-editorial-mcp' ),
@@ -134,7 +139,7 @@ function setup_panel() {
                 ? esc_html__( 'OAuth discovery verified.', 'nebulas-editorial-mcp' )
                 : esc_html__( 'Discovery not verified. Check server loopback, permalinks and firewall.', 'nebulas-editorial-mcp' ); ?></p>
           <p><?php esc_html_e( 'Add the address in your assistant. Choose OAuth with automatic registration, then authorize in WordPress.', 'nebulas-editorial-mcp' ); ?></p>
-          <?php foreach ( array( 'chatgpt' => 'ChatGPT', 'claude' => 'Claude' ) as $client => $label ) :
+          <?php foreach ( array( 'chatgpt' => 'ChatGPT', 'claude' => 'Claude', 'grok' => 'Grok' ) as $client => $label ) :
               $key = connection_key( $uid, $client );
               $grant = get_option( $key );
               $seen = get_transient( $key . '_seen' );
@@ -150,7 +155,13 @@ function setup_panel() {
               </form>
               <?php if ( $seen ) : ?><p><?php echo esc_html( __( 'Last activity', 'nebulas-editorial-mcp' ) . ' · ' . wp_date( 'Y-m-d H:i', $seen ) ); ?></p><?php endif; ?>
             <?php else : ?>
-              <a class="button" rel="noopener noreferrer" target="_blank" href="<?php echo 'chatgpt' === $client ? 'https://chatgpt.com/#settings/Connectors' : 'https://claude.ai/settings/connectors'; ?>"><?php esc_html_e( 'Open connections', 'nebulas-editorial-mcp' ); ?></a>
+              <a class="button" rel="noopener noreferrer" target="_blank" href="<?php echo esc_url( $connections[ $client ] ); ?>"><?php esc_html_e( 'Open connections', 'nebulas-editorial-mcp' ); ?></a>
+            <?php endif; ?>
+            <?php if ( 'chatgpt' === $client && ! $connected ) : ?>
+              <p><?php esc_html_e( 'This opens ChatGPT settings. Select Plugins, +, Add custom MCP server. Name it Nebulas Editorial MCP, paste the address above and choose OAuth with automatic registration (DCR).', 'nebulas-editorial-mcp' ); ?></p>
+            <?php endif; ?>
+            <?php if ( 'grok' === $client && ! $connected ) : ?>
+              <p><?php esc_html_e( 'Choose New Connector, Custom, then OAuth. If prompted, use client ID grok, PKCE only (none), and leave the client secret empty.', 'nebulas-editorial-mcp' ); ?></p>
             <?php endif; ?>
             </div>
           <?php endforeach; ?>

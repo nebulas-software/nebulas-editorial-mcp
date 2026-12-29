@@ -25,6 +25,8 @@ $aud = \Nebulas\EditorialMCP\resource_url();
 $auth_meta = \Nebulas\EditorialMCP\metadata();
 verify_result($auth_meta['authorization_response_iss_parameter_supported'] && 'https' === wp_parse_url($auth_meta['issuer'],PHP_URL_SCHEME),'issuer');
 verify_result(local_oauth('register',array('redirect_uris'=>array('https://other.invalid')))->get_status()===400,'fixed callbacks');
+verify_result('https://grok.com/connectors-oauth-exchange-code/' === \Nebulas\EditorialMCP\clients()['grok'], 'Grok callback');
+verify_result(400===local_oauth('register',array('redirect_uris'=>array('https://grok.com/connectors-oauth-exchange-code')))->get_status(),'Grok exact redirect');
 foreach (\Nebulas\EditorialMCP\clients() as $client=>$uri) {
     $registered = local_oauth('register',array('redirect_uris'=>array($uri)));
     verify_result(201 === $registered->get_status() && $client===$registered->get_data()['client_id'],'registration');
@@ -48,6 +50,10 @@ foreach (\Nebulas\EditorialMCP\clients() as $client=>$uri) {
     verify_result(false===call_tool('propose_post',$input+array('publish_at'=>gmdate('Y-m-d\TH:i:s\Z',time()+7200))),'schedule disabled');
     verify_result(false===call_tool('propose_post',$replace),'update disabled');
     $refresh = array('grant_type'=>'refresh_token','client_id'=>$client,'resource'=>$aud,'refresh_token'=>$pair['refresh_token']);
+    if ('grok' === $client) {
+        verify_result(400===local_oauth('token',array_merge($refresh,array('client_id'=>'claude')))->get_status(),'Grok refresh client binding');
+        verify_result(isset(call_tool('list_categories',array())['categories'][1]),'Grok categories');
+    }
     $renew = local_oauth('token',$refresh);
     verify_result(200===$renew->get_status() && 400===local_oauth('token',$refresh)->get_status(),'refresh rotation');
     verify_result(401===send_rpc('tools/list')->get_status(),'old access invalid');

@@ -47,11 +47,13 @@ if (time() <= $due || get_post_status($posts['deliver']) !== 'future'
         dict(step="runPHP", code="<?php require '/wordpress/wp-cron.php';"),
         dict(step="runPHP", code=Path("tests/after-cron.php").read_text()),
     ])
-for decision in ("form", "deny", "allow"):
-    steps.append(dict(step="runPHP", code=Path("tests/consent.php").read_text().replace("TEST_DECISION", decision)))
+for client in ("chatgpt", "grok", "claude"):
+    for decision in ("form", "deny", "allow"):
+        code = Path("tests/consent.php").read_text().replace("TEST_CLIENT", client).replace("TEST_DECISION", decision)
+        steps.append(dict(step="runPHP", code=code))
 steps.append(dict(step="runPHP", code='''<?php
-foreach (array('form','deny','allow') as $decision) {
-    if (!file_exists('/tmp/nem-'.$decision.'-ok')) {
+foreach (array('chatgpt','grok','claude') as $client) foreach (array('form','deny','allow') as $decision) {
+    if (!file_exists('/tmp/nem-'.$client.'-'.$decision.'-ok')) {
         echo 'Failed assertion consent ' . $decision;
         exit(1);
     }

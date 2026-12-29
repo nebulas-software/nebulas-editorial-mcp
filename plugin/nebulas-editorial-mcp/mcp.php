@@ -87,7 +87,7 @@ function rpc( $request ) {
         return new \WP_REST_Response( null, 202 );
     } elseif ( 'initialize' === $method ) {
         $reply['result'] = array( 'protocolVersion' => '2025-06-18', 'capabilities' => array( 'tools' => new \stdClass() ),
-            'serverInfo' => array( 'name' => 'nebulas-editorial-mcp', 'version' => '0.5.0' ) );
+            'serverInfo' => array( 'name' => 'nebulas-editorial-mcp', 'version' => '0.5.1' ) );
     } elseif ( 'ping' === $method ) {
         $reply['result'] = new \stdClass();
     } elseif ( 'tools/list' === $method ) {
