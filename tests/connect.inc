@@ -63,6 +63,9 @@ foreach (\Nebulas\EditorialMCP\clients() as $client=>$uri) {
     ob_start();
     \Nebulas\EditorialMCP\setup_panel();
     $panel = ob_get_clean();
+    foreach (array('Add custom MCP server','Add custom connector','New Connector','list_categories',esc_html(\Nebulas\EditorialMCP\resource_url())) as $hint) {
+        verify_result(false !== strpos($panel,$hint),'manual connection guide');
+    }
     verify_result(false!==strpos($panel,'value="'.$client.'"'),'connection dashboard');
     verify_result(\Nebulas\EditorialMCP\configure(array('nem_setup'=>$client,'nem_nonce'=>$setup['nem_nonce'])),'disconnect');
     verify_result(401===send_rpc('tools/list')->get_status(),'disconnected');

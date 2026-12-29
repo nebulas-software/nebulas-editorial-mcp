@@ -78,7 +78,25 @@ function diagnostic() {
     return $result;
 }
 
+function manual_connection_guide() {
+    ?>
+    <details style="max-width:980px;background:white;padding:16px;overflow-wrap:anywhere">
+        <summary style="cursor:pointer;color:#135e96"><strong><?php esc_html_e( 'Manual connection instructions', 'nebulas-editorial-mcp' ); ?></strong></summary>
+        <p><?php esc_html_e( 'Under Posts > Nebulas Editorial MCP, enable site reviews, WordPress sign-in and your account. Save only the permissions you need. The buttons open settings. Create the connector there using the name Nebulas Editorial MCP and this HTTPS address.', 'nebulas-editorial-mcp' ); ?></p>
+        <code dir="ltr"><?php echo esc_html( resource_url() ); ?></code>
+        <ul class="ul-disc">
+            <li><?php esc_html_e( 'ChatGPT — Open Settings > Plugins > + > Add custom MCP server. Paste the address, select OAuth with automatic registration and choose Create as a plugin. If unavailable, check your workspace permissions.', 'nebulas-editorial-mcp' ); ?></li>
+            <li><?php esc_html_e( 'Claude — In Settings > Connectors, choose Add custom connector. Enter the name and address, leave OAuth credentials blank for automatic registration and select Connect.', 'nebulas-editorial-mcp' ); ?></li>
+            <li><?php esc_html_e( 'Grok — Open Connectors > New Connector > Custom. Paste the address and select OAuth with automatic registration. If required, use client ID grok, PKCE (none), no secret and scope editorial.review.', 'nebulas-editorial-mcp' ); ?></li>
+        </ul>
+        <p><?php esc_html_e( 'Sign in as the WordPress author, review access and approve. Test with list_categories. If it fails, check that the assistant can reach the HTTPS endpoint and OAuth discovery URLs.', 'nebulas-editorial-mcp' ); ?></p>
+        <p><?php esc_html_e( 'Only for clients supporting custom headers, generate a token in advanced settings and set Authorization: Bearer <token> in the client. Never paste a token into chat or a URL.', 'nebulas-editorial-mcp' ); ?></p>
+    </details>
+    <?php
+}
+
 function setup_panel() {
+    manual_connection_guide();
     $uid = get_current_user_id();
     $admin = current_user_can( 'manage_options' );
     $active = available( $uid );

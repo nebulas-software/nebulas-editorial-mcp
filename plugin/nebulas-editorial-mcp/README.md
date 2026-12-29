@@ -4,7 +4,11 @@
 
 Ask an assistant for a draft. Review the exact text, featured image, terms and search metadata in WordPress. Decide whether to save it, schedule it or discard it. No external publishing service or Python runtime is required on the site.
 
-Version 0.5.1 · Beta · GPL-2.0-or-later · English and Italian admin interface
+Version 0.5.2 · Beta · GPL-2.0-or-later · English and Italian admin interface
+
+## Manual connection instructions
+
+Open **Posts > Nebulas Editorial MCP > Manual connection instructions** for your site address and steps for each assistant. The guide is also available on the plugin settings page.
 
 ## Install on a test site
 
