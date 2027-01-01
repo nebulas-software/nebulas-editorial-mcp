@@ -122,7 +122,7 @@ function authorize_browser() {
     }
     nocache_headers();
     header( 'Referrer-Policy: no-referrer' );
-    header( "Content-Security-Policy: frame-ancestors 'none'; form-action 'self'" );
+    header( "Content-Security-Policy: frame-ancestors 'none'; form-action 'self' " . clients()[ $q['client_id'] ] );
     $action = 'nem_authorize_' . get_current_blog_id() . hash( 'sha256', wp_json_encode( $q ) );
     if ( 'POST' === $_SERVER['REQUEST_METHOD'] ) {
         check_admin_referer( $action );
