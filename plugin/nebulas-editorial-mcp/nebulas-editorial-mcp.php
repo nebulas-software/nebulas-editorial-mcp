@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Nebulas Editorial MCP
  * Description: Review private MCP proposals and approve drafts or scheduled posts.
- * Version: 0.4.0
+ * Version: 0.5.2
  * Author: Nebulas Software
  * Author URI: https://nebulas-software.com/
  * License: GPL-2.0-or-later
@@ -21,7 +21,24 @@ require_once __DIR__ . '/editorial.php';
 require_once __DIR__ . '/workflow.php';
 require_once __DIR__ . '/review.php';
 require_once __DIR__ . '/oauth.php';
+require_once __DIR__ . '/connect.php';
+require_once __DIR__ . '/setup.php';
 require_once __DIR__ . '/mcp.php';
+
+register_activation_hook( __FILE__, static function ( $network ) {
+    if ( ! $network && is_admin() && get_current_user_id() && ! wp_doing_ajax() ) {
+        set_transient( 'nem_welcome_' . get_current_user_id(), 1, 120 );
+    }
+} );
+add_action( 'admin_init', static function () {
+    global $pagenow;
+    $key = 'nem_welcome_' . get_current_user_id();
+    if ( 'plugins.php' === $pagenow && ! is_network_admin() && ! isset( $_GET['activate-multi'] )
+        && isset( $_GET['activate'] ) && current_user_can( 'edit_posts' ) && delete_transient( $key ) ) {
+        wp_safe_redirect( setup_url() );
+        exit;
+    }
+} );
 
 add_action( 'init', static function () {
     load_plugin_textdomain( 'nebulas-editorial-mcp', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
@@ -60,6 +77,7 @@ function settings_page() {
     ?>
     <div class="wrap">
         <h1>Nebulas Editorial MCP</h1>
+        <?php manual_connection_guide(); ?>
         <form action="options.php" method="post">
             <?php settings_fields( 'nem_review' ); ?>
             <label>
@@ -105,7 +123,7 @@ function save_preference( $user_id ) {
         update_user_meta( $user_id, $key, '1' );
     } else {
         delete_user_meta( $user_id, $key );
-        delete_user_meta( $user_id, grant_key() );
+        revoke_all( $user_id );
     }
 }
 add_action( 'personal_options_update', __NAMESPACE__ . '\save_preference' );

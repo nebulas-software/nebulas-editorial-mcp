@@ -4,7 +4,7 @@ namespace Nebulas\EditorialMCP;
 defined( 'ABSPATH' ) || exit;
 
 add_action( 'admin_menu', static function () {
-    if ( available( get_current_user_id() ) ) {
+    if ( current_user_can( 'edit_posts' ) ) {
         add_posts_page( 'Nebulas Editorial MCP', 'Nebulas Editorial MCP', 'edit_posts', 'nebulas-editorial-mcp-inbox', __NAMESPACE__ . '\inbox' );
     }
 } );
@@ -16,12 +16,23 @@ function grant_key() {
 
 function inbox() {
     $uid = get_current_user_id();
-    if ( ! available( $uid ) ) {
+    if ( ! current_user_can( 'edit_posts' ) ) {
         return;
     }
     echo '<div class="wrap"><h1>Nebulas Editorial MCP</h1>';
     $id = $_GET['preview'] ?? '';
     $op = $_POST['ar_action'] ?? '';
+    if ( ! $id && isset( $_POST['nem_setup'] ) ) {
+        $ok = configure( wp_unslash( $_POST ) );
+        echo '<p role="status">' . ( $ok ? esc_html__( 'Preferences saved.', 'nebulas-editorial-mcp' ) : esc_html__( 'Unable to save.', 'nebulas-editorial-mcp' ) ) . '</p>';
+    }
+    if ( ! $id || ! available( $uid ) ) {
+        setup_panel();
+    }
+    if ( ! available( $uid ) ) {
+        echo '</div>';
+        return;
+    }
     if ( ! $id ) {
         if ( in_array( $op, array( 'rotate', 'revoke' ), true ) ) {
             check_admin_referer( 'ar_key_' . get_current_blog_id() );
@@ -34,10 +45,11 @@ function inbox() {
             }
         }
         dashboard( $uid );
+        echo '<details><summary>' . esc_html__( 'Advanced token settings', 'nebulas-editorial-mcp' ) . '</summary>';
         echo '<p><code>' . esc_html( rest_url( 'nebulas-editorial-mcp/v1/mcp' ) ) . '</code></p><form method="post">';
         wp_nonce_field( 'ar_key_' . get_current_blog_id() );
         echo '<button class="button" name="ar_action" value="rotate">' . esc_html__( 'Create or replace MCP token', 'nebulas-editorial-mcp' ) . '</button> ';
-        echo '<button class="button" name="ar_action" value="revoke">' . esc_html__( 'Revoke MCP token', 'nebulas-editorial-mcp' ) . '</button></form></div>';
+        echo '<button class="button" name="ar_action" value="revoke">' . esc_html__( 'Revoke MCP token', 'nebulas-editorial-mcp' ) . '</button></form></details></div>';
         return;
     }
     if ( ! is_string( $id ) || ! wp_is_uuid( $id, 4 ) ) {
@@ -131,5 +143,5 @@ function dashboard( $uid ) {
         echo '<tr><td><a href="' . esc_url( admin_url( 'edit.php?page=nebulas-editorial-mcp-inbox&preview=' . $id ) ) . '">' . esc_html( $title ) . '</a></td>';
         echo '<td>' . esc_html( $state['state'] ) . '</td><td>' . esc_html( wp_date( 'Y-m-d H:i', $created ) ) . '</td></tr>';
     }
-    echo '</tbody></table><h2>' . esc_html__( 'Connect an assistant', 'nebulas-editorial-mcp' ) . '</h2>';
+    echo '</tbody></table>';
 }

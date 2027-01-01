@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Nebulas Editorial MCP 0.4.0\n"
+"Project-Id-Version: Nebulas Editorial MCP 0.5.2\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
 msgid "Allow authors to enable the review and status API in their profiles."
@@ -75,4 +75,154 @@ msgid "Created"
 msgstr ""
 
 msgid "Connect an assistant"
+msgstr ""
+
+msgid "Propose drafts"
+msgstr ""
+
+msgid "Propose schedules"
+msgstr ""
+
+msgid "Propose replacements for existing content"
+msgstr ""
+
+msgid "Set up access"
+msgstr ""
+
+msgid "Enable reviews on this site"
+msgstr ""
+
+msgid "Use WordPress sign-in for compatible assistants"
+msgstr ""
+
+msgid "Ask an administrator to enable reviews first."
+msgstr ""
+
+msgid "Enable my account"
+msgstr ""
+
+msgid "Permissions for my assistants"
+msgstr ""
+
+msgid ""
+"All changes require your approval. Disabling your account revokes local "
+"connections."
+msgstr ""
+
+msgid "Save and continue"
+msgstr ""
+
+msgid "Check HTTPS and enable pretty permalinks for OAuth discovery."
+msgstr ""
+
+msgid "MCP server address"
+msgstr ""
+
+msgid "Copy address"
+msgstr ""
+
+msgid "OAuth discovery verified."
+msgstr ""
+
+msgid ""
+"Discovery not verified. Check server loopback, permalinks and firewall."
+msgstr ""
+
+msgid ""
+"Add the address in your assistant. Choose OAuth with automatic registration,"
+" then authorize in WordPress."
+msgstr ""
+
+msgid "Authorized"
+msgstr ""
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Last activity"
+msgstr ""
+
+msgid "Open connections"
+msgstr ""
+
+msgid ""
+"Grok and other clients can use the advanced token option if they support "
+"bearer authentication."
+msgstr ""
+
+msgid "Save site and account access to see connection options."
+msgstr ""
+
+msgid "Enable your account in Nebulas Editorial MCP first."
+msgstr ""
+
+msgid ""
+"Allow this assistant to read editorial options, submit proposals and check "
+"status for 30 days? Publication still requires your approval."
+msgstr ""
+
+msgid "Deny"
+msgstr ""
+
+msgid "Authorize"
+msgstr ""
+
+msgid "Preferences saved."
+msgstr ""
+
+msgid "Unable to save."
+msgstr ""
+
+msgid "Advanced token settings"
+msgstr ""
+
+msgid ""
+"This opens ChatGPT settings. Select Plugins, +, Add custom MCP server. Name "
+"it Nebulas Editorial MCP, paste the address above and choose OAuth with "
+"automatic registration (DCR)."
+msgstr ""
+
+msgid ""
+"Choose New Connector, Custom, then OAuth. If prompted, use client ID grok, "
+"PKCE only (none), and leave the client secret empty."
+msgstr ""
+
+msgid "Manual connection instructions"
+msgstr ""
+
+msgid ""
+"Under Posts > Nebulas Editorial MCP, enable site reviews, WordPress sign-in "
+"and your account. Save only the permissions you need. The buttons open "
+"settings. Create the connector there using the name Nebulas Editorial MCP "
+"and this HTTPS address."
+msgstr ""
+
+msgid ""
+"ChatGPT — Open Settings > Plugins > + > Add custom MCP server. Paste the "
+"address, select OAuth with automatic registration and choose Create as a "
+"plugin. If unavailable, check your workspace permissions."
+msgstr ""
+
+msgid ""
+"Claude — In Settings > Connectors, choose Add custom connector. Enter the "
+"name and address, leave OAuth credentials blank for automatic registration "
+"and select Connect."
+msgstr ""
+
+msgid ""
+"Grok — Open Connectors > New Connector > Custom. Paste the address and "
+"select OAuth with automatic registration. If required, use client ID grok, "
+"PKCE (none), no secret and scope editorial.review."
+msgstr ""
+
+msgid ""
+"Sign in as the WordPress author, review access and approve. Test with "
+"list_categories. If it fails, check that the assistant can reach the HTTPS "
+"endpoint and OAuth discovery URLs."
+msgstr ""
+
+msgid ""
+"Only for clients supporting custom headers, generate a token in advanced "
+"settings and set Authorization: Bearer <token> in the client. Never paste a "
+"token into chat or a URL."
 msgstr ""

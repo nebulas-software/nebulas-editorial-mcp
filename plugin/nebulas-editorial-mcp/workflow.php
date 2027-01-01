@@ -80,6 +80,20 @@ function literal_text( $value ) {
     return str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), htmlspecialchars( $value, ENT_NOQUOTES | ENT_SUBSTITUTE, 'UTF-8' ) );
 }
 
+/** Serialize approved plain text as independently editable paragraphs. */
+function paragraph_blocks( $text ) {
+    $text = str_replace( array( "\r\n", "\r" ), "\n", $text );
+    $blocks = array();
+    foreach ( preg_split( '/\n(?:[ \t]*\n)+/', trim( $text, "\n" ) ) as $paragraph ) {
+        if ( '' === trim( $paragraph ) ) {
+            continue;
+        }
+        $html = str_replace( "\n", '<br>', literal_text( $paragraph ) );
+        $blocks[] = "<!-- wp:paragraph -->\n<p>" . $html . "</p>\n<!-- /wp:paragraph -->";
+    }
+    return implode( "\n\n", $blocks );
+}
+
 function decide( $id, $op, $nonce ) {
     $uid = get_current_user_id();
     if ( ! available( $uid ) || ! is_string( $id ) || ! wp_is_uuid( $id, 4 )
@@ -120,7 +134,7 @@ function decide( $id, $op, $nonce ) {
     $when = $p['when'];
     $plan = editorial_plan( $uid, $p['input'] );
     $type = $plan ? get_post_type_object( $plan['type'] ) : null;
-    if ( ! $plan || $plan !== $p['plan']
+    if ( ! permits( $uid, $p['input'] ) || ! $plan || $plan !== $p['plan']
         || ( $plan['target'] ? 'update' : ( $when ? 'schedule' : 'draft' ) ) !== $op
         || ( $when && ( ! current_user_can( $type->cap->publish_posts ) || ! safe_time( $when ) ) )
         || ! delete_option( $key ) ) {
@@ -129,7 +143,7 @@ function decide( $id, $op, $nonce ) {
     // Consume the immutable proposal before any post write. Never replay a lost response.
     record_event( $key, 'creating' );
     $title = literal_text( $p['title'] );
-    $body = '<pre>' . literal_text( $p['body'] ) . '</pre>';
+    $body = paragraph_blocks( $p['body'] );
     $fields = array( 'post_title' => $title, 'post_content' => $body );
     if ( $plan['target'] ) {
         $pid = wp_update_post( wp_slash( $fields + array( 'ID' => $plan['target'] ) ) );

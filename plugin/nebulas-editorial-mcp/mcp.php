@@ -3,6 +3,10 @@ namespace Nebulas\EditorialMCP;
 defined( 'ABSPATH' ) || exit;
 
 function principal( $request ) {
+    $header = $request->get_header( 'authorization' ) ?? '';
+    if ( 0 === strpos( $header, 'Bearer na.' ) || 0 === strpos( $header, 'Bearer nr.' ) ) {
+        return native_user( $header );
+    }
     if ( ! preg_match( '/^Bearer ([1-9][0-9]*)\.[a-f0-9]{64}$/D', $request->get_header( 'authorization' ) ?? '', $m ) ) {
         return oauth_user( $request );
     }
@@ -83,7 +87,7 @@ function rpc( $request ) {
         return new \WP_REST_Response( null, 202 );
     } elseif ( 'initialize' === $method ) {
         $reply['result'] = array( 'protocolVersion' => '2025-06-18', 'capabilities' => array( 'tools' => new \stdClass() ),
-            'serverInfo' => array( 'name' => 'nebulas-editorial-mcp', 'version' => '0.4.0' ) );
+            'serverInfo' => array( 'name' => 'nebulas-editorial-mcp', 'version' => '0.5.2' ) );
     } elseif ( 'ping' === $method ) {
         $reply['result'] = new \stdClass();
     } elseif ( 'tools/list' === $method ) {
@@ -93,7 +97,7 @@ function rpc( $request ) {
         if ( 'propose_post' === $name ) {
             $limit = 'ar_limit_' . $uid;
             $count = (int) get_transient( $limit );
-            if ( $count < 30 ) {
+            if ( $count < 30 && permits( $uid, $args ) ) {
                 set_transient( $limit, $count + 1, MINUTE_IN_SECONDS );
                 $data = propose( $uid, $args );
             }
